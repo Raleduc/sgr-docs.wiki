@@ -149,13 +149,13 @@ O PDF é gerado de forma programática, página por página, e sobreposto a um a
 
 ---
 
-## Configurações do Projeto (`project/`)
+## Configurações do Projeto
 
 A pasta `project/` contém os arquivos de configuração do projeto Django, como `settings.py`, `urls.py`, `asgi.py` e `wsgi.py`. Não é necessário modificá-los diretamente na maioria dos casos, a não ser que você esteja alterando configurações globais como autenticação, variáveis de ambiente ou middlewares.
 
 ---
 
-## Users (`users/`)
+## Users
 
 O app `users` é responsável pelo gerenciamento completo de autenticação, perfil e integração com a API da Udemy. Ele substitui o modelo de usuário padrão do Django por um modelo customizado e lida com fluxos de registro, login (incluindo com token), confirmação de e-mail, redefinição de senha e associação com credenciais da Udemy.
 
