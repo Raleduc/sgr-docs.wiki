@@ -13,7 +13,7 @@ project/
 
 ---
 
-## Models (`api_integration/models`)
+## Models
 
 ### `udemy_api.py`
 
@@ -29,7 +29,7 @@ Define o modelo `UserCourseActivity`, que relaciona usuários e cursos. É respo
 
 ---
 
-## Scripts (`api_integration/scripts`)
+## Scripts
 
 ### `udemy.py`
 
@@ -37,7 +37,7 @@ Contém funções que iniciam o processo de atualização de atividades dos usu�
 
 ---
 
-## Serializers (`api_integration/serializers`)
+## Serializers
 
 Os serializers seguem um padrão comum. Cada arquivo define um `ModelSerializer` que expõe todos os campos de seu respectivo modelo, utilizando `fields = "__all__"`. Esses arquivos existem para permitir a serialização/deserialização automática dos modelos:
 
@@ -47,7 +47,7 @@ Os serializers seguem um padrão comum. Cada arquivo define um `ModelSerializer`
 
 ---
 
-## Utils (`api_integration/utils`)
+## Utils
 
 ### `cloud_tasks.py`
 
@@ -77,7 +77,7 @@ Essas funções manipulam os dados crus recebidos da Udemy, filtram e os armazen
 
 ---
 
-## Views (`api_integration/views`)
+## Views
 
 Os arquivos nesta pasta definem os endpoints e lógicas de controle da API REST da integração Udemy. Eles lidam com autenticação, retorno de dados, geração de certificados e relatórios, envio de tarefas para fila e upload de arquivos.
 
@@ -112,7 +112,7 @@ Contém a `UserCourseActivityViewSet`, que permite acesso e modificação das at
 
 ---
 
-## PDF e Geração de Relatórios (`api_integration/pdf_generator.py`, `api_integration/report_generator.py`)
+## PDF e Geração de Relatórios
 
 O sistema possui dois componentes principais dedicados à geração de arquivos PDF com base nas atividades dos usuários:
 
@@ -128,7 +128,24 @@ A função principal, `generate_certificate_pdf`, recebe um `UserCourseActivity`
 
 ### `report_generator.py`
 
-Responsável por gerar o relatório interno consolidado com dados de atividades dos usuários. O relatório geralmente é retornado via endpoint (`download_report`) e contém dados como cursos mais assistidos, tempos totais e comparações entre usuários.
+Este módulo é responsável pela geração de **relatórios analíticos em PDF**, consolidando métricas de uso da plataforma Udemy para clientes corporativos.
+
+Os relatórios são formatados com **base em um modelo visual padrão** e incluem o **logo da empresa**, se disponível. A renderização é feita com a biblioteca ReportLab, e os dados são extraídos diretamente dos modelos `UserActivity`, `UserCourseActivity` e `LoginActivity`.
+
+#### Dados incluídos nos relatórios:
+
+- Informações contratuais da conta (datas, licenças, logo)
+- Estatísticas de uso geral da conta:
+  - Total de usuários, licenças usadas e não usadas
+  - Horas assistidas (total, média, mediana e percentis)
+  - Cursos matriculados, iniciados, completos e atribuídos
+  - Atividade recente (últimos 30 dias)
+- Indicadores de engajamento por perfil de usuário (estudantes, administradores, etc.)
+- Taxa de conclusão de cursos
+- **Top 10 usuários por horas assistidas**
+- **Top 10 cursos por número de inscrições**
+
+O PDF é gerado de forma programática, página por página, e sobreposto a um arquivo de fundo estático (`report.pdf`) para manter consistência visual. O resultado final é enviado como resposta a partir de um endpoint dedicado no backend.
 
 ---
 
