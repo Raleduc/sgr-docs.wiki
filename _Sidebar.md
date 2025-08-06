@@ -19,7 +19,6 @@
   - [Users](Backend-(Django)#users)
 
 - [Frontend (Angular)](Frontend-(Angular))
-  - [Documentação do Frontend](Frontend-(Angular)#documenta%C3%A7%C3%A3o-do-frontend)
   - [Visão Geral](Frontend-(Angular)#vis%C3%A3o-geral)
   - [Estrutura do Projeto](Frontend-(Angular)#estrutura-do-projeto)
   - [Módulos da Aplicação](Frontend-(Angular)#m%C3%B3dulos-da-aplica%C3%A7%C3%A3o)
